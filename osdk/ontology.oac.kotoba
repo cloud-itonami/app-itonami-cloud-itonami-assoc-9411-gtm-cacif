@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-9411-gtm-cacif
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cacifindustryrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-9411-gtm-cacif")
+  (:iri-base "https://itonami.cloud/ns/cacif-industry-rule-catalog#")
+
+  (class :cacif-industry-rule-catalog/IndustryRule
+    (:extends [:kotoba/Resource])
+    (:implements [:cacif-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :cacif-industry-rule-catalog/ruleId)
+    (:required [:cacif-industry-rule-catalog/ruleId :cacif-industry-rule-catalog/ruleTitle :cacif-industry-rule-catalog/sectorCategory :cacif-industry-rule-catalog/effectiveDate :cacif-industry-rule-catalog/isEnforced :cacif-industry-rule-catalog/violationCount :cacif-industry-rule-catalog/associationId :cacif-industry-rule-catalog/entryId])
+    (:invariant "Every IndustryRule must be linked to exactly one MemberAssociation that published it; orphan rules without a publishing association are inva")
+    (:meaning "governs"))
+
+  (class :cacif-industry-rule-catalog/MemberAssociation
+    (:extends [:kotoba/Resource])
+    (:implements [:cacif-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :cacif-industry-rule-catalog/associationId)
+    (:required [:cacif-industry-rule-catalog/associationId :cacif-industry-rule-catalog/associationName :cacif-industry-rule-catalog/memberCount :cacif-industry-rule-catalog/foundedYear :cacif-industry-rule-catalog/isActive :cacif-industry-rule-catalog/lastVerifiedDate])
+    (:invariant "A ComplianceFact must have at least one SourceDocument linked via factSourcedFromDocument, and isPrimarySource must be true if the source UR")
+    (:meaning "validates"))
+
+  (class :cacif-industry-rule-catalog/ComplianceFact
+    (:extends [:kotoba/Resource])
+    (:implements [:cacif-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :cacif-industry-rule-catalog/factId)
+    (:required [:cacif-industry-rule-catalog/factId :cacif-industry-rule-catalog/factStatement :cacif-industry-rule-catalog/sourceUrl :cacif-industry-rule-catalog/verificationDate :cacif-industry-rule-catalog/isPrimarySource :cacif-industry-rule-catalog/confidenceScore :cacif-industry-rule-catalog/ruleId])
+    (:invariant "A MemberAssociation linked to a MunicipalityRecord must have activeAssociationCount >= 1 in that municipality; zero-count associations are f")
+    (:meaning "locates"))
+
+  (class :cacif-industry-rule-catalog/MunicipalityRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:cacif-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :cacif-industry-rule-catalog/municipalityId)
+    (:required [:cacif-industry-rule-catalog/municipalityId :cacif-industry-rule-catalog/municipalityName :cacif-industry-rule-catalog/departmentName :cacif-industry-rule-catalog/activeAssociationCount :cacif-industry-rule-catalog/gapClosedDate :cacif-industry-rule-catalog/hasVerifiedFacts :cacif-industry-rule-catalog/associationId])
+    (:invariant "An AuditLedgerEntry with isImmutable=true must have a non-empty checksum; entries without checksums cannot be sealed.")
+    (:meaning "protects"))
+
+  (class :cacif-industry-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cacif-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :cacif-industry-rule-catalog/entryId)
+    (:required [:cacif-industry-rule-catalog/entryId :cacif-industry-rule-catalog/actionDescription :cacif-industry-rule-catalog/actorId :cacif-industry-rule-catalog/timestamp :cacif-industry-rule-catalog/isImmutable :cacif-industry-rule-catalog/checksum])
+    (:invariant "Every ComplianceFact must trace to at least one SourceDocument; facts without provenance are rejected by the federation governor.")
+    (:meaning "traces"))
+
+  (class :cacif-industry-rule-catalog/SourceDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:cacif-industry-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :cacif-industry-rule-catalog/documentId)
+    (:required [:cacif-industry-rule-catalog/documentId :cacif-industry-rule-catalog/documentUrl :cacif-industry-rule-catalog/documentType :cacif-industry-rule-catalog/retrievalDate :cacif-industry-rule-catalog/isAccessible :cacif-industry-rule-catalog/pageCount :cacif-industry-rule-catalog/factId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A document used as evidence for compliance facts, either primary (official association publication) or secondary (independent verification)."))
+
+  (relation :cacif-industry-rule-catalog/associationPublishesRule
+    (:from :cacif-industry-rule-catalog/MemberAssociation)
+    (:to :cacif-industry-rule-catalog/IndustryRule)
+    (:foreign-key :cacif-industry-rule-catalog/associationId))
+
+  (relation :cacif-industry-rule-catalog/ruleSupportedByFact
+    (:from :cacif-industry-rule-catalog/IndustryRule)
+    (:to :cacif-industry-rule-catalog/ComplianceFact)
+    (:foreign-key :cacif-industry-rule-catalog/ruleId))
+
+  (relation :cacif-industry-rule-catalog/factSourcedFromDocument
+    (:from :cacif-industry-rule-catalog/ComplianceFact)
+    (:to :cacif-industry-rule-catalog/SourceDocument)
+    (:foreign-key :cacif-industry-rule-catalog/factId))
+
+  (relation :cacif-industry-rule-catalog/associationPresentInMunicipality
+    (:from :cacif-industry-rule-catalog/MemberAssociation)
+    (:to :cacif-industry-rule-catalog/MunicipalityRecord)
+    (:foreign-key :cacif-industry-rule-catalog/associationId))
+
+  (relation :cacif-industry-rule-catalog/auditLedgerTracksEntity
+    (:from :cacif-industry-rule-catalog/AuditLedgerEntry)
+    (:to :cacif-industry-rule-catalog/IndustryRule)
+    (:foreign-key :cacif-industry-rule-catalog/entryId))
+
+  (action :cacif-industry-rule-catalog/verify-compliance-fact
+    (:target :cacif-industry-rule-catalog/ComplianceFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Independently verify a compliance fact against its source document, updating the verification date and confidence score."))
+
+  (action :cacif-industry-rule-catalog/register-industry-rule
+    (:target :cacif-industry-rule-catalog/IndustryRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new self-regulatory rule published by a CACIF member association into the catalog."))
+
+  (action :cacif-industry-rule-catalog/close-municipality-gap
+    (:target :cacif-industry-rule-catalog/MunicipalityRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark a municipality as having all three axes (country, municipality, association) with verified facts, closing the gap."))
+
+  (action :cacif-industry-rule-catalog/seal-audit-entry
+    (:target :cacif-industry-rule-catalog/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Seal an audit ledger entry as immutable, computing and storing its cryptographic checksum."))
+
+  (action :cacif-industry-rule-catalog/link-source-document
+    (:target :cacif-industry-rule-catalog/SourceDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Attach a source document to a compliance fact, recording retrieval date and accessibility status."))
+
+)
