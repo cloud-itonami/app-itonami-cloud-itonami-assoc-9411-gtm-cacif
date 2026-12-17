@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRule } from './IndustryRule.js';
-import type { SourceDocument } from './SourceDocument.js';
+import type { Assoc9411GtmCacifSchemeEntry } from './Assoc9411GtmCacifSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceFact {
+export namespace Assoc9411GtmCacifReceipt {
   export type PropertyKeys =
-    | 'confidenceScore'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'factId'
-    | 'factStatement'
     | 'governanceStatus'
-    | 'isPrimarySource'
-    | 'ruleId'
-    | 'sourceUrl'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationDate';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly sourceDocuments: SourceDocument.ObjectSet;
-    readonly supportedRule: $SingleLinkAccessor<IndustryRule>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc9411GtmCacifSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConfidenceScore'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidenceScore: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,39 +64,45 @@ export namespace ComplianceFact {
     /**
      *   property status: active
      *
-     *   display name: 'FactId'
-     */
-    readonly factId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FactStatement'
-     */
-    readonly factStatement: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPrimarySource'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isPrimarySource: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'ReceiptId'
      */
-    readonly ruleId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace ComplianceFact {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationDate'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationDate: $PropType['timestamp'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceFact, ComplianceFact.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc9411GtmCacifReceipt, Assoc9411GtmCacifReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceFact.Props = keyof ComplianceFact.Props,
-  > = $Osdk.Instance<ComplianceFact, OPTIONS, K>;
+    K extends keyof Assoc9411GtmCacifReceipt.Props = keyof Assoc9411GtmCacifReceipt.Props,
+  > = $Osdk.Instance<Assoc9411GtmCacifReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceFact.Props = keyof ComplianceFact.Props,
+    K extends keyof Assoc9411GtmCacifReceipt.Props = keyof Assoc9411GtmCacifReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceFact extends $ObjectTypeDefinition {
+export interface Assoc9411GtmCacifReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceFact';
-  primaryKeyApiName: 'factId';
+  apiName: 'Assoc9411GtmCacifReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceFact.ObjectSet;
-    props: ComplianceFact.Props;
-    linksType: ComplianceFact.Links;
-    strictProps: ComplianceFact.StrictProps;
-    requiredProps: 'factId';
-    apiName: 'ComplianceFact';
-    description: 'An individually verified factual record about a rule, association, or membership obligation, sourced from primary or secondary documentation.';
-    displayName: 'Compliance Fact';
+    objectSet: Assoc9411GtmCacifReceipt.ObjectSet;
+    props: Assoc9411GtmCacifReceipt.Props;
+    linksType: Assoc9411GtmCacifReceipt.Links;
+    strictProps: Assoc9411GtmCacifReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc9411GtmCacifReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-9411-GTM-CACIF.';
+    displayName: 'ASSOC-9411-GTM-CACIF Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface ComplianceFact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceDocuments: $ObjectMetadata.Link<SourceDocument, true>;
-      supportedRule: $ObjectMetadata.Link<IndustryRule, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc9411GtmCacifSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'factId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConfidenceScore'
+       *   display name: 'CanonicalTargetId'
        */
-      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,39 +199,45 @@ export interface ComplianceFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FactId'
-       */
-      factId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FactStatement'
-       */
-      factStatement: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPrimarySource'
+       *   display name: 'OntologyVerificationState'
        */
-      isPrimarySource: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'ReceiptId'
        */
-      ruleId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface ComplianceFact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationDate'
+       *   display name: 'VerifiedAt'
        */
-      verificationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceFact';
+    rid: 'ri.Assoc9411GtmCacifReceipt';
     status: 'ACTIVE';
-    titleProperty: 'factId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceFact = {
+export const Assoc9411GtmCacifReceipt = {
   type: 'object',
-  apiName: 'ComplianceFact',
+  apiName: 'Assoc9411GtmCacifReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'factId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceFact',
+    rid: 'ri.Assoc9411GtmCacifReceipt',
   },
-} satisfies ComplianceFact & { internalDoNotUseMetadata: { rid: string } } as ComplianceFact;
+} satisfies Assoc9411GtmCacifReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc9411GtmCacifReceipt;
