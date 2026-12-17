@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemberAssociation } from './MemberAssociation.js';
+import type { Assoc9411GtmCacifConceptNode } from './Assoc9411GtmCacifConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MunicipalityRecord {
+export namespace Assoc9411GtmCacifCrosswalkEdge {
   export type PropertyKeys =
-    | 'activeAssociationCount'
-    | 'associationId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'departmentName'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'gapClosedDate'
     | 'governanceStatus'
-    | 'hasVerifiedFacts'
-    | 'municipalityId'
-    | 'municipalityName'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly hostingMunicipality: $SingleLinkAccessor<MemberAssociation>;
+    readonly sourceConcept: $SingleLinkAccessor<Assoc9411GtmCacifConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveAssociationCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeAssociationCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssociationId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly associationId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +58,9 @@ export namespace MunicipalityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'DepartmentName'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly departmentName: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -75,33 +76,39 @@ export namespace MunicipalityRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GapClosedDate'
-     */
-    readonly gapClosedDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HasVerifiedFacts'
+     *   display name: 'MappingRelation'
      */
-    readonly hasVerifiedFacts: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MunicipalityId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly municipalityId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MunicipalityName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly municipalityName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,38 @@ export namespace MunicipalityRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MunicipalityRecord, MunicipalityRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<
+    Assoc9411GtmCacifCrosswalkEdge,
+    Assoc9411GtmCacifCrosswalkEdge.ObjectSet
+  > {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MunicipalityRecord.Props = keyof MunicipalityRecord.Props,
-  > = $Osdk.Instance<MunicipalityRecord, OPTIONS, K>;
+    K extends keyof Assoc9411GtmCacifCrosswalkEdge.Props = keyof Assoc9411GtmCacifCrosswalkEdge.Props,
+  > = $Osdk.Instance<Assoc9411GtmCacifCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MunicipalityRecord.Props = keyof MunicipalityRecord.Props,
+    K extends keyof Assoc9411GtmCacifCrosswalkEdge.Props = keyof Assoc9411GtmCacifCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MunicipalityRecord extends $ObjectTypeDefinition {
+export interface Assoc9411GtmCacifCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MunicipalityRecord';
-  primaryKeyApiName: 'municipalityId';
+  apiName: 'Assoc9411GtmCacifCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MunicipalityRecord.ObjectSet;
-    props: MunicipalityRecord.Props;
-    linksType: MunicipalityRecord.Links;
-    strictProps: MunicipalityRecord.StrictProps;
-    requiredProps: 'municipalityId';
-    apiName: 'MunicipalityRecord';
-    description: 'A Guatemalan municipality with verified association presence, forming part of the municipality-axis gap closure across GTM/HND/PAN/POL/PRT.';
-    displayName: 'Municipality Record';
+    objectSet: Assoc9411GtmCacifCrosswalkEdge.ObjectSet;
+    props: Assoc9411GtmCacifCrosswalkEdge.Props;
+    linksType: Assoc9411GtmCacifCrosswalkEdge.Links;
+    strictProps: Assoc9411GtmCacifCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Assoc9411GtmCacifCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ASSOC-9411-GTM-CACIF concepts to external registries.';
+    displayName: 'ASSOC-9411-GTM-CACIF Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +163,30 @@ export interface MunicipalityRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      hostingMunicipality: $ObjectMetadata.Link<MemberAssociation, false>;
+      sourceConcept: $ObjectMetadata.Link<Assoc9411GtmCacifConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'municipalityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveAssociationCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activeAssociationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssociationId'
+       *   display name: 'ConceptNodeId'
        */
-      associationId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +196,9 @@ export interface MunicipalityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepartmentName'
+       *   display name: 'CrosswalkEdgeId'
        */
-      departmentName: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +214,39 @@ export interface MunicipalityRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GapClosedDate'
-       */
-      gapClosedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HasVerifiedFacts'
+       *   display name: 'MappingRelation'
        */
-      hasVerifiedFacts: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MunicipalityId'
+       *   display name: 'OntologyVerificationState'
        */
-      municipalityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MunicipalityName'
+       *   display name: 'RepositoryAnchorId'
        */
-      municipalityName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +260,23 @@ export interface MunicipalityRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MunicipalityRecord';
+    rid: 'ri.Assoc9411GtmCacifCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'municipalityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MunicipalityRecord = {
+export const Assoc9411GtmCacifCrosswalkEdge = {
   type: 'object',
-  apiName: 'MunicipalityRecord',
+  apiName: 'Assoc9411GtmCacifCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'municipalityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MunicipalityRecord',
+    rid: 'ri.Assoc9411GtmCacifCrosswalkEdge',
   },
-} satisfies MunicipalityRecord & { internalDoNotUseMetadata: { rid: string } } as MunicipalityRecord;
+} satisfies Assoc9411GtmCacifCrosswalkEdge & {
+  internalDoNotUseMetadata: { rid: string };
+} as Assoc9411GtmCacifCrosswalkEdge;
